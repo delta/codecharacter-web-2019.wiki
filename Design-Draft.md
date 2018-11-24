@@ -43,7 +43,7 @@
 
 | **Method** | **Route**                          | **Description**                                      |
 | ---------- | ---------------------------------- | ---------------------------------------------------- |
-| GET        | api/leaderboard/get/:start/:finish | Fetch leaderboard details from ranks start to finish |
+| GET        | api/leaderboard/:start/:finish     | Fetch leaderboard details from ranks start to finish |
 
 ## Simulation Routes
 
