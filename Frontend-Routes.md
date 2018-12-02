@@ -1,36 +1,36 @@
-# Login Page
+## Login Page
 * User Login Modal
 
-# Register Page
+## Register Page
 * User Register Modal
 
-# User Profile Page
+## User Profile Page
 * User Registration Details
 * Edit Option
 
-# User View Profile Page
+## User View Profile Page
 * User Details
 
-# Dashboard Page
+## Dashboard Page
 * Code Editor Pane
 * Renderer Pane
 * Debug Log Pane
 * Run & Submit Buttons
 
-# Leaderboard Page
+## Leaderboard Page
 * Paginated Leaderboard
 * Search Users
 * Start match Buttons
 * Time until next match timer
 
-# View Match Page
+## View Match Page
 * List of matches pane
 * Renderer Pane - Clicking on a match, must be rendered
 
-# Notifications Page
+## Notifications Page
 * Tabs for different categories of notifications
 * Modals for each notification
 
-# Dashboard
+## Home Page
 * General Information about Event
 * FAQ
