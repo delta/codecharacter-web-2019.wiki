@@ -2,8 +2,8 @@
 
 <pre>
 +-------------------------------------------------------------------+  
-|                           NAVBAR                                  |  
-|-------------------------------------------------------------------|
+|   |------------------------------|  RUN  SUBMIT                   |  
+|   |                              |--------------------------------|
 | P |                              |                                |  
 |   |                              |                                |  
 |   |                              |                                |  
@@ -11,23 +11,21 @@
 |   |                              |                                |  
 |   |                              |                                |  
 |   |          EDITOR              |                                |  
-| C |                              |                                |  
-| L |                              |--------------------------------|  
+|   |                              |                                |  
+|   |                              |--------------------------------|  
 |   |                              |                                |  
 |   |                              |                                |  
 |   |                              |                                |  
 |   |                              |            DEBUG LOG           |  
-| S |                              |                                |  
-| R |                              |                                |  
-| S |                              |                                |  
+|   |                              |                                |  
+|   |------------------------------|                                |  
+|   | S C L                        |                                |  
 +-------------------------------------------------------------------+  
 
 P -> Code Editor Preference Settings (Cog Wheel)
 C -> Commit Code (Usual Github commit icon)
 L -> Commit Log
 S -> Save Code 
-R -> Run Code
-S -> Submit Code
 </pre>
 
 ## Dashboard Component Hierarchy
@@ -47,6 +45,7 @@ Dashboard
 
 
 Dashboard : Puts together all components
+
 
 Code : Handles everything related to code submissions, user editor etc 
 
