@@ -12,6 +12,20 @@
 | POST       | /api/user/logout            | Logout user                              |
 | GET        | /api/user/isloggedin        | Check if user is logged in               |
 
+### Table Design
+
+* User
+
+| **Attribute** | **Description**                   | **Properties**                           |
+|--|--|--|
+| id | Unique id of a user | required \| auto_increment \| primary_key |
+| Username |  | required \| string \| unique |
+| Full Name | Name | required \| string |
+| email |  | required \| string |
+| password |  | required \| text |
+| created_at |  | timestamp |
+| updated_at |  | timestamp |
+
 ## User Profile Routes
 
     Routes for getting and update profile details
@@ -36,6 +50,30 @@
 | POST       | api/code/save               | Save given code                           |
 | GET        | api/code/compile            | Compile last saved code                   |
 | GET        | api/code/lock               | Lock last saved code for leaderboard      |
+
+### Table Design
+
+* Save (One Entry per user)
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| id            |                                   | integer \| auto_increment \| primary key \| required  |
+| user_id       | Id of user who submitted code     | string \| required |
+| created_at    | Timestamp of when this entry is created | timestamp \| required |
+| updated_at    | Timestamp of when this entry is updated | timestamp \| required |
+| code_path     | Path name to where the code is stored | string \| required |
+| is_locked     | Is code locked for leaderboard | boolean \| required \| default: false |
+
+* Commit
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| id            |  | integer \| auto_increment \| primary key \| required  |
+| user_id       | Id of user who submitted code | string \| required |
+| created_at    | Timestamp of when this entry is created | timestamp \| required |
+| code_path     | Path name to where the code is stored | string \| required |
+| commit_hash   | Commit Hash | string \| required |
+
 
 ## Leaderboard Routes
 
