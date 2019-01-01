@@ -53,15 +53,15 @@
 
 ### Table Design
 
-* Save (One Entry per user)
+* CodeStatus (One Entry per user)
 
 | **Attribute** | **Description**                   | **Properties**                           |
 | ------------- | --------------------------------- | ---------------------------------------- |
-| id            |                                   | integer \| auto_increment \| primary key \| required  |
 | user_id       | Id of user who submitted code     | string \| required |
 | created_at    | Timestamp of when this entry is created | timestamp \| required |
 | updated_at    | Timestamp of when this entry is updated | timestamp \| required |
-| code_path     | Path name to where the code is stored | string \| required |
+| latest_code_path | Path name to where the last saved code is stored (defaults to standard template) | string \| required |
+| status |  | ENUM(IDLE, COMPILING, RUNNING, LOCKED) |
 | is_locked     | Is code locked for leaderboard | boolean \| required \| default: false |
 
 * Commit
