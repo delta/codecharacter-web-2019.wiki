@@ -96,7 +96,7 @@
 | user_id       | Id of user who submitted code     | string \| required \| unique |
 | created_at    | Timestamp of when this entry is created | timestamp \| required |
 | latest_src_path | Relative path to last saved code and dlls (accessed as /dlls/${latest_src_path}_1.dll etc) | string \| required |
-| status        |  | ENUM('Idle', 'Waiting', 'Compiling', 'Compiled', 'Error') |
+| status        |  | ENUM('Idle', 'Waiting', 'Compiling', 'Compiled', 'Executing', 'Executed', 'Error') |
 | lastSavedAt   | Timestamp of when code was last saved | Timestamp |
 | lastCompiledAt | Timestamp of when code was last compiled | Timestamp |
 
