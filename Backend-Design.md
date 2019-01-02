@@ -12,20 +12,6 @@
 | POST       | /api/user/logout            | Logout user                              |
 | GET        | /api/user/isloggedin        | Check if user is logged in               |
 
-### Table Design
-
-* User
-
-| **Attribute** | **Description**                   | **Properties**                           |
-|--|--|--|
-| id | Unique id of a user | required \| auto_increment \| primary_key |
-| Username |  | required \| string \| unique |
-| Full Name | Name | required \| string |
-| email |  | required \| string |
-| password |  | required \| text |
-| created_at |  | timestamp |
-| updated_at |  | timestamp |
-
 ## User Profile Routes
 
     Routes for getting and update profile details
@@ -51,30 +37,6 @@
 | GET        | api/code/compile            | Compile last saved code                   |
 | GET        | api/code/lock               | Lock last saved code for leaderboard      |
 
-### Table Design
-
-* CodeStatus (One Entry per user)
-
-| **Attribute** | **Description**                   | **Properties**                           |
-| ------------- | --------------------------------- | ---------------------------------------- |
-| user_id       | Id of user who submitted code     | string \| required |
-| created_at    | Timestamp of when this entry is created | timestamp \| required |
-| updated_at    | Timestamp of when this entry is updated | timestamp \| required |
-| latest_code_path | Path name to where the last saved code is stored (defaults to standard template) | string \| required |
-| status |  | ENUM(IDLE, COMPILING, RUNNING, LOCKED) |
-| is_locked     | Is code locked for leaderboard | boolean \| required \| default: false |
-
-* Commit
-
-| **Attribute** | **Description**                   | **Properties**                           |
-| ------------- | --------------------------------- | ---------------------------------------- |
-| id            |  | integer \| auto_increment \| primary key \| required  |
-| user_id       | Id of user who submitted code | string \| required |
-| created_at    | Timestamp of when this entry is created | timestamp \| required |
-| code_path     | Path name to where the code is stored | string \| required |
-| commit_hash   | Commit Hash | string \| required |
-
-
 ## Leaderboard Routes
 
     Routes to get leaderboard details
@@ -93,3 +55,95 @@
 | GET        | api/compete/nextmatchtime          | Get the time when the next match can be initiated    |
 | POST       | api/compete/ai/:id                 | Simulate match against AI                            |
 | POST       | api/compete/self                   | Simulate match against the same player               |
+
+# Server Storage
+
+    /latest_code
+        /default
+            code.cpp
+            dll1.dll
+            dll2.dll
+        /${username}
+            code.cpp
+            dll1.dll (If not default)
+            dll2.dll (If not default)
+    /commits
+        /${username}
+            ${commit_hash}.cpp
+    /leaderboard
+        /${username}
+            dll1.dll
+            dll2.dll
+
+# Table Design
+
+## User
+
+| **Attribute** | **Description**                   | **Properties**                           |
+|--|--|--|
+| user_id | Unique id of a user | required \| auto_increment \| primary_key |
+| Username |  | required \| string \| unique |
+| Full Name | Name | required \| string |
+| email |  | required \| string |
+| password |  | required \| text |
+| created_at |  | timestamp |
+| updated_at |  | timestamp |
+
+## CodeStatus
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| user_id       | Id of user who submitted code     | string \| required \| unique |
+| created_at    | Timestamp of when this entry is created | timestamp \| required |
+| latest_src_path | Relative path to last saved code and dlls (accessed as /dlls/${latest_src_path}_1.dll etc) | string \| required |
+| status        |  | ENUM('Idle', 'Waiting', 'Compiling', 'Compiled', 'Error') |
+| lastSavedAt   | Timestamp of when code was last saved | Timestamp |
+| lastCompiledAt | Timestamp of when code was last compiled | Timestamp |
+
+## Commit
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| id            |  | integer \| auto_increment \| primary key \| required  |
+| user_id       | Id of user who submitted code | string \| required |
+| created_at    | Timestamp of when this entry is created | timestamp \| required |
+| code_path     | Path name to where the code is stored | string \| required |
+| commit_hash   | Commit Hash | string \| required |
+
+## Match
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| match_id      | Unique Id of the match simulated  | integer \| auto_increment \| primary_key |
+| user_id_1     | User Id of the one player         | integer \| required \| foreign_key       |
+| user_id_2     | User Id of the second player      | integer \| required \| foreign_key       |
+| status        | Current status of the match       | ENUM('Waiting', 'Executing', 'Completed', 'Error')  |
+
+## CompileQueue
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| user_id       | User who's latest code is being executed | integer \| foreign_key |
+| runner_id     | Runner to which compilation has been assigned | integer \| foreign_key |
+
+## ExecuteQueue
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| match_id      | Reference to the match in Matches | integer \| foreign_key |
+| user1_dll1    | Path to DLL1 of User 1            | string \| required |
+| user2_dll1    | Path to DLL1 of User 2            | string \| required |
+| user1_dll2    | Path to DLL2 of User 1            | string \| required |
+| user2_dll2    | Path to DLL2 of User 2            | string \| required |
+| runner_id     | Runner to which match has been assigned | integer \| foreign_key |
+
+## Leaderboard
+
+| **Attribute** | **Description**                   | **Properties**                           |
+| ------------- | --------------------------------- | ---------------------------------------- |
+| user_id |  | integer \| foreign_key \| unique |
+| rating | Rating of current user | integer |
+| dll1 | Path to DLL1 | string \| required |
+| dll2 | Path to DLL2 | string \| required |
+| is_ai | If these DLLS are of an AI | required \| default: false |
+
