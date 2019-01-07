@@ -114,7 +114,7 @@
 
 | **Attribute** | **Description**                   | **Properties**                           |
 | ------------- | --------------------------------- | ---------------------------------------- |
-| match_id      | Unique Id of the match simulated  | integer \| auto_increment \| primary_key |
+| id      | Unique Id of the match simulated  | integer \| auto_increment \| primary_key |
 | user_id_1     | User Id of the one player         | integer \| required \| foreign_key       |
 | user_id_2     | User Id of the second player      | integer \| required \| foreign_key       |
 | match_log     | Address of match log              | string \| required                       |
