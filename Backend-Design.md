@@ -8,7 +8,7 @@
 | ---------- | --------------------------- | ---------------------------------------- |
 | POST       | /api/user/login             | Login a user with correct credentials    |
 | POST       | /api/user/register          | Register a new user                      |
-| GET        | /api/user/:username         | Check if a given username already exists |
+| GET        | /api/user/checkusername/:username         | Check if a given username already exists |
 | POST       | /api/user/logout            | Logout user                              |
 | GET        | /api/user/isloggedin        | Check if user is logged in               |
 
