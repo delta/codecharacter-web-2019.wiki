@@ -122,7 +122,7 @@
 | user_id_2     | User Id of the second player      | integer \| required \| foreign_key       |
 | status        | Current status of the match       | ENUM('Waiting', 'Executing', 'Completed', 'Error')  |
 
-## Match_Logs
+## MatchLog
 
 | **Attribute** | **Description**                     | **Properties**                           |
 | ------------- | ----------------------------------- | ---------------------------------------- |
