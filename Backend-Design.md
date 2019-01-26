@@ -135,6 +135,7 @@
 | ------------- | --------------------------------- | ---------------------------------------- |
 | user_id       | User who's latest code is being executed | integer \| foreign_key |
 | runner_id     | Runner to which compilation has been assigned | integer \| foreign_key |
+| code_text     | Code to be compiled               | blob |
 
 ## ExecuteQueue
 
