@@ -14,3 +14,4 @@
 2. Revamp save, commit
 3. Declutter sidebar.
 4. Landing page animation.
+5. Mobile responsive.
